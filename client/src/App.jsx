@@ -22,15 +22,33 @@ export default function App() {
 
   if (!user) return <Login onLogin={login} />;
   return (
-    <main className="max-w-3xl mx-auto p-4 space-y-4">
-      <header className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Incident Tracker</h1>
-        <button onClick={logout}>Logout ({user.name})</button>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="border-b border-slate-200 bg-white">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">I</div>
+            <div>
+              <h1 className="text-lg font-bold tracking-tight">Incident Tracker</h1>
+              <p className="text-xs text-slate-500">Stay on top of every issue</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="hidden text-sm text-slate-600 sm:inline">Welcome, <span className="font-medium text-slate-900">{user.name}</span></span>
+            <button
+              onClick={logout}
+              className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+            >
+              Log out
+            </button>
+          </div>
+        </nav>
       </header>
-      <Routes>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/incidents/:id" element={<Details user={user} />} />
-      </Routes>
-    </main>
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/incidents/:id" element={<Details user={user} />} />
+        </Routes>
+      </main>
+    </div>
   );
 }

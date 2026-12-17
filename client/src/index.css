@@ -1,3 +1,1 @@
 @import "tailwindcss";
-input, select, textarea, button { border: 1px solid #999; border-radius: 6px; padding: 8px; }
-button { cursor: pointer; }
